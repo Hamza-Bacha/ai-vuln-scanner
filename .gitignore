@@ -2,3 +2,4 @@ venv/
 __pycache__/
 scan_results.json
 .env
+access.log
