@@ -3,7 +3,7 @@ id: e7d4dda5-1c3e-5880-a058-356e8f3ec7ac
 status: experimental
 description: "Requests to /metrics, which a scan found publicly exposed."
 author: ai-vuln-scanner
-date: 2026-11-20
+date: 2026-12-09
 tags:
     - attack.reconnaissance
     - attack.t1595.002

@@ -3,7 +3,7 @@ id: 0fb6d447-3489-59e8-b889-880bea96b305
 status: experimental
 description: "Request for /nuclei.svg, a path requested by a Nuclei template (seen in my lab logs). Fragile: template changes can break it."
 author: ai-vuln-scanner
-date: 2026-11-20
+date: 2026-12-09
 tags:
     - attack.reconnaissance
     - attack.t1595.002

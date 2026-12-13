@@ -33,12 +33,5 @@
     "severity": "high",
     "evidence": "HTTP 200, starts with: \"<!DOCTYPE html>\\n<html>\\n  <head>\\n    <meta charset='utf-8'> \\n\"",
     "location": "http://localhost:3000/ftp"
-  },
-  {
-    "id": "nuclei-prometheus-metrics",
-    "title": "Prometheus Metrics - Detect",
-    "severity": "medium",
-    "evidence": "Prometheus metrics page was detected.",
-    "location": "http://localhost:3000/metrics"
   }
 ]
