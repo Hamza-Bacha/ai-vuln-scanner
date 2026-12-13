@@ -4,7 +4,7 @@ id: ffc7e484-fb7f-5c42-bacc-34aa1a46bb69
 status: experimental
 description: Helper rule used by the request-rate correlation rule.
 author: ai-vuln-scanner
-date: 2026-12-09
+date: 2026-12-13
 logsource:
     category: webserver
 detection:

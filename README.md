@@ -28,7 +28,7 @@ Command line:
     python verify.py before.json after.json
     python report.py before.json --after after.json --target http://localhost:3000
     python sigma_gen.py before.json
-    python sigma_test.py access.log
+    python sigma_test.py sample_access.log
 
 Port 8080 is `fix_proxy.py`, a demo hardening proxy in front of Juice Shop that also writes `access.log`.
 
@@ -41,13 +41,13 @@ See [`example_report.md`](example_report.md) for a report downloaded from the da
 | Quick scan plus Nuclei | 6 findings (adds exposed Prometheus metrics) |
 | Fix verification, command line (hardening proxy in front of the app) | 4 of 6 fixed (67%) |
 | Fix verification, dashboard (quick scan only) | 3 of 5 fixed; HSTS and HTTPS stayed open because the proxy has no TLS |
-| Sigma rules against 3,705 logged requests | 5 of 5 rules fired |
+| Sigma rules against 3,658 logged requests | 5 of 5 rules fired |
 
 ## Detection rules (SOC side)
 `sigma_gen.py` turns findings into Sigma rules for web server logs, tagged with MITRE ATT&CK techniques. Only findings that leave a trace in logs get a rule: in my Juice Shop test, 2 of 6 findings did, plus rules that detect scanner traffic. Missing-header and HTTPS findings are configuration issues, so the tool reports them as "no log-based rule" instead of inventing a weak one.
 
 ### Rule testing
-`sigma_test.py` replays a web access log against the generated rules. I ran my scanner and Nuclei through a logging proxy in front of OWASP Juice Shop (3,705 requests). All 5 rules fired:
+`sigma_test.py` replays a web access log against the generated rules. I ran my scanner and Nuclei through a logging proxy in front of OWASP Juice Shop (3,658 requests, saved as `sample_access.log`). All 5 rules fired:
 
 | Rule | Result |
 |---|---|
@@ -55,7 +55,7 @@ See [`example_report.md`](example_report.md) for a report downloaded from the da
 | Exposed /metrics access | 6 matching requests |
 | Nuclei template probe path | 204 matching requests |
 | Known scanner user agent | 8 matching requests (my own tool) |
-| High request rate (300+/min from one client) | peak of 1,211 requests in one minute |
+| High request rate (300+/min from one client) | peak of 1,204 requests in one minute |
 
 ## AI evaluation (local model)
 I tested the optional AI explanation with `llama3.2:3b` on Ollama (CPU-only laptop, 11 GB RAM) using the 5 findings from the Juice Shop quick scan. This is one run per test on one model, so it shows a pattern and is not a benchmark.
@@ -67,7 +67,7 @@ I tested the optional AI explanation with `llama3.2:3b` on Ollama (CPU-only lapt
 | Priority order | /ftp (High) listed last | High first |
 | Time | not measured | 3 min 44 s |
 
-What the unconstrained model got wrong (the output was not saved as a file; this is copied from my terminal):
+What the unconstrained model got wrong (full output in `ai_report_before_grounding.md`):
 
 | Finding | Model said | Reference table |
 |---|---|---|
@@ -108,7 +108,7 @@ The CWE numbers it gave are real ids that belong to other weaknesses. Its `/ftp`
 | `sigma_gen.py`, `sigma_test.py` | detection rules and their tests |
 | `fix_proxy.py` | demo hardening proxy that also writes an access log |
 | `ai_analyze.py` | optional AI explanation (Ollama or Claude API), grounded with the table |
-| `ai_report_grounded.md`, `ai_report_unknown_test.md` | AI evaluation outputs |
+| `ai_report_before_grounding.md`, `ai_report_grounded.md`, `ai_report_unknown_test.md` | AI evaluation outputs |
 
 ## Roadmap
 - [x] Headers, cookies, TLS, exposed paths
